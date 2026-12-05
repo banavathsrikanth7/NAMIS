@@ -1,0 +1,10 @@
+{
+  "name": "Nami",
+  "description": "Full-stack AI chatbot platform powered by Gemini with conversation management and chat history.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
