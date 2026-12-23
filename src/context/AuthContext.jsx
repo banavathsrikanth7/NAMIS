@@ -32,10 +32,8 @@ export function AuthProvider({ children }) {
 
   const syncAccount = useCallback(async () => {
     try {
-      const [syncRes, settingsRes] = await Promise.all([
-        apiFetch("/auth/sync-user", { method: "POST" }),
-        apiFetch("/settings"),
-      ]);
+      const syncRes = await apiFetch("/auth/sync-user", { method: "POST" });
+      const settingsRes = await apiFetch("/settings");
       setProfile(syncRes.user || null);
       if (settingsRes.preferences) {
         setPreferences(settingsRes.preferences);

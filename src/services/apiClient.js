@@ -1,6 +1,9 @@
 import { auth } from "./firebase";
 
-const API_BASE = import.meta.env.VITE_API_URL || "/api";
+const rawApiBase = (import.meta.env.VITE_API_URL || "").trim();
+const API_BASE = rawApiBase.startsWith("/")
+  ? rawApiBase.replace(/\/+$/, "") || "/api"
+  : "/api";
 
 async function getAuthHeaders(extra = {}) {
   const user = auth.currentUser;
